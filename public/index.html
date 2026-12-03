@@ -46,13 +46,13 @@
   </body>
 <script>
 async function getActivity() {
-  const response = await fetch("http://localhost:3000/api/random");
+  const response = await fetch("/api/random");
   const activity = await response.json();
   return activity;
 }
 
 async function getImg() {
-  const response = await fetch("http://localhost:3000/api/img");
+  const response = await fetch("/api/img");
   const activity = await response.json();
   return activity;
 }
