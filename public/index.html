@@ -1,0 +1,84 @@
+<!-- Write code below 💖 -->
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Centered Image and Text</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100vh; /* Full viewport height */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        background-color: #f0f0f0; /* Optional background color */
+      }
+
+      .container {
+        display: flex;
+        flex-direction: column; /* Stack elements vertically */
+        align-items: center; /* Center elements horizontally */
+      }
+
+      .main-image img {
+        max-width: 100%; /* Makes the image responsive */
+        max-height: 400px; /* Optional: Limit image height */
+      }
+
+      #top h1 {
+        font-size: 2em; /* Optional: Increase font size */
+        color: #333; /* Optional: Set text color */
+        margin-bottom: 20px; /* Add space between text and image */
+        
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div id="top">
+        <h1 style="text-decoration:  underline  indigo;"></h1>
+      </div>
+      <div class="main-image">
+        <img id="img"  alt="Main Image">
+      </div>
+    </div>
+  </body>
+<script>
+async function getActivity() {
+  const response = await fetch("http://localhost:3000/api/random");
+  const activity = await response.json();
+  return activity;
+}
+
+async function getImg() {
+  const response = await fetch("http://localhost:3000/api/img");
+  const activity = await response.json();
+  return activity;
+}
+  async function displayActivity() {
+    try {
+      const data = await getActivity();
+      document.getElementById("top").querySelector("h1").textContent = data.activity;
+      console.log(data);            // shows the object, expandable in DevTools
+      console.log(typeof data);     // "object"
+      console.log(data.activity);   // the actual string you want  
+    } catch (e) {
+      console.error("Failed to fetch activity:", e);
+    }
+  }
+
+ async function displayImg() {
+  try {
+    const data = await getImg();         
+    document.getElementById("img").src = data.image;   // ✅
+    console.log(data, typeof data, data.image);
+  } catch (e) {
+    console.error("Failed to fetch image:", e);
+  }
+}
+  displayImg();
+  displayActivity();
+</script>
+</html>
+
