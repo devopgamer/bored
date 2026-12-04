@@ -38,9 +38,9 @@ app.get("/api/img", async (req, res) => {
     res.status(500).json({ error: "Failed to fetch image" });
   }
 });
-
-
-
+app.get("/", (req, res) => {
+  res.sendFile(__dirname + "/public/index.html");
+});
 
 module.exports = app;
 
